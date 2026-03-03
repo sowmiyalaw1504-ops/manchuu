@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Pondatii ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  text-align:center;
+  background:linear-gradient(to right,#ff9a9e,#fad0c4);
+  color:#333;
+  overflow:hidden;
+  transition:0.5s;
+}
+.page{
+  display:none;
+  padding:50px 25px;
+  min-height:100vh;
+}
+h1{font-size:28px;}
+p{font-size:20px; line-height:1.6;}
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  margin-top:30px;
+  cursor:pointer;
+}
+.next{background:#ff4e88;color:white;}
+.heart{
+  position:fixed;
+  color:red;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  0%{top:-10%;opacity:1;}
+  100%{top:100%;opacity:0;}
+}
+.blush{
+  font-size:60px;
+  animation:pop 1s infinite alternate;
+}
+@keyframes pop{
+  from{transform:scale(1);}
+  to{transform:scale(1.1);}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+  <source src="nee-kavithaigala.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let currentPage=1;
+
+function showPage(num){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById("page"+num).style.display="block";
+  currentPage=num;
+  if(num==1){
+    document.getElementById("bgm").volume=0.3;
+    document.getElementById("bgm").play();
+  }
+  if(num==15){
+    document.getElementById("bgm").volume=1.0;
+    setInterval(createHeart,300);
+  }
+}
+
+function next(){
+  if(currentPage<15){
+    showPage(currentPage+1);
+  }
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),3000);
+}
+
+window.onload=function(){showPage(1);}
+</script>
+
+<!-- 15 PAGES -->
+
+<div class="page" id="page1">
+<h1>😔 Naa Thappu Panniten</h1>
+<p>Konjam calm ah idha full ah paaru...</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page2">
+<p>Unaku already pudikala nu therinjirundhum naan photo eduthu status poten...</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page3">
+<p>Antha ponnu en ex illa di...  
+Munnadiye ex. Ippo just bestie dhaan.  
+Aana adhu unaku hurt aaguradhu naan purinjukala.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page4">
+<p>Unaku insecure feel aaguradhu  
+jealousy illa...  
+adhu en mela unaku evlo importance iruku nu kaatum.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page5">
+<p>Naa defend panna try panna maaten.  
+Naa thappu panniten.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page6">
+<p>Unaku bayam varama irukanum.  
+Unaku doubt varama irukanum.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page7">
+<p>Nee possessive ah iruka nu enaku theriyum...  
+Adhu enaku pidikum.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page8">
+<p>Yen na...  
+Nee enna lose panna bayapadardhu  
+nee enna romba love panra nu artham.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page9">
+<p>Inime unaku uncomfortable aagura edhavadhu  
+naan panna maaten.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page10">
+<p>Un trust ah build panna  
+words la illa...  
+actions la kaatuven.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page11">
+<p>Un sirippu dhaan en daily happiness.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page12">
+<p>Un kovam kuda enaku cute dhaan...  
+aana un silence dhaan bayama irukum.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page13">
+<p>Unaku naan priority ah?  
+Answer: Always YES.</p>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+<div class="page" id="page14">
+<p>Un life la naan safe place aaganum...  
+Un heart la naan permanent aaganum...</p>
+<button class="next" onclick="next()">Last Page</button>
+</div>
+
+<div class="page" id="page15">
+<h1>💖 Ithu dhaan en pondatii 💖</h1>
+<p>Un possessiveness enaku pidikum di...  
+Ana unaku insecure feel panna vaika maaten.</p>
+<p>Love Youuuu ❤️</p>
+<div class="blush">🥰</div>
+</div>
+
+</body>
+</html>
